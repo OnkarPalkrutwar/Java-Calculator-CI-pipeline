@@ -1,0 +1,25 @@
+name: First Github Actions
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        java-version: ["17", "21"]
+
+    steps:
+      - name: Download source
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java-version }}
+
+      - name: Compile
+        run: javac -d out src/*.java
+
+      - name: Run tests
+        run: java -cp out Test_Calculator
